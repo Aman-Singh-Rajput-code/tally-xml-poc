@@ -1,0 +1,20 @@
+# requirements.txt
+# =================
+# Tally XML POC — Python dependencies
+#
+# The POC itself uses ONLY Python standard-library modules:
+#   - xml.etree.ElementTree  (XML parsing)
+#   - sqlite3                (database)
+#   - logging                (logging)
+#
+# No third-party packages are required to run the POC.
+#
+# The optional packages below are needed only when switching to
+# live Tally API mode (see app.py → _load_xml_from_tally_api).
+
+# ── Optional: live Tally API mode ────────────────────────────
+# requests>=2.31.0          # HTTP calls to localhost:9000
+
+# ── Optional: development / testing ──────────────────────────
+# pytest>=8.0.0             # unit test runner
+# pytest-cov>=5.0.0         # code coverage reports

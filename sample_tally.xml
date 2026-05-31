@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- sample_tally.xml
+     Simulates the XML response that Tally ERP 9 or TallyPrime returns
+     when queried via its built-in HTTP XML API (default: localhost:9000).
+
+     In a real integration, Tally responds to a POST request containing
+     a TALLYMESSAGE request envelope with a collection definition.
+     This file mimics that response shape so the POC works identically
+     whether data comes from a file or a live server.
+
+     Structure:
+       ENVELOPE > BODY > EXPORTDATA > REQUESTDATA > TALLYMESSAGE > VOUCHER
+         VOUCHER contains: DATE, PARTYLEDGERNAME, VOUCHERNUMBER, AMOUNT
+-->
+<ENVELOPE>
+    <HEADER>
+        <VERSION>1</VERSION>
+        <STATUS>1</STATUS>
+    </HEADER>
+    <BODY>
+        <EXPORTDATA>
+            <REQUESTDATA>
+
+                <TALLYMESSAGE xmlns:UDF="TallyUDF">
+                    <VOUCHER VCHTYPE="Sales" ACTION="Create">
+                        <DATE>20240401</DATE>
+                        <PARTYLEDGERNAME>Reliance Retail Ltd</PARTYLEDGERNAME>
+                        <VOUCHERNUMBER>SAL-2024-001</VOUCHERNUMBER>
+                        <AMOUNT>125000.00</AMOUNT>
+                    </VOUCHER>
+                </TALLYMESSAGE>
+
+                <TALLYMESSAGE xmlns:UDF="TallyUDF">
+                    <VOUCHER VCHTYPE="Sales" ACTION="Create">
+                        <DATE>20240405</DATE>
+                        <PARTYLEDGERNAME>Infosys BPO Solutions</PARTYLEDGERNAME>
+                        <VOUCHERNUMBER>SAL-2024-002</VOUCHERNUMBER>
+                        <AMOUNT>89500.50</AMOUNT>
+                    </VOUCHER>
+                </TALLYMESSAGE>
+
+                <TALLYMESSAGE xmlns:UDF="TallyUDF">
+                    <VOUCHER VCHTYPE="Sales" ACTION="Create">
+                        <DATE>20240410</DATE>
+                        <PARTYLEDGERNAME>Tata Consultancy Services</PARTYLEDGERNAME>
+                        <VOUCHERNUMBER>SAL-2024-003</VOUCHERNUMBER>
+                        <AMOUNT>210750.75</AMOUNT>
+                    </VOUCHER>
+                </TALLYMESSAGE>
+
+                <TALLYMESSAGE xmlns:UDF="TallyUDF">
+                    <VOUCHER VCHTYPE="Sales" ACTION="Create">
+                        <DATE>20240415</DATE>
+                        <PARTYLEDGERNAME>Wipro Technologies</PARTYLEDGERNAME>
+                        <VOUCHERNUMBER>SAL-2024-004</VOUCHERNUMBER>
+                        <AMOUNT>67250.00</AMOUNT>
+                    </VOUCHER>
+                </TALLYMESSAGE>
+
+                <TALLYMESSAGE xmlns:UDF="TallyUDF">
+                    <VOUCHER VCHTYPE="Sales" ACTION="Create">
+                        <DATE>20240420</DATE>
+                        <PARTYLEDGERNAME>HCL Technologies Ltd</PARTYLEDGERNAME>
+                        <VOUCHERNUMBER>SAL-2024-005</VOUCHERNUMBER>
+                        <AMOUNT>158900.25</AMOUNT>
+                    </VOUCHER>
+                </TALLYMESSAGE>
+
+                <TALLYMESSAGE xmlns:UDF="TallyUDF">
+                    <VOUCHER VCHTYPE="Sales" ACTION="Create">
+                        <DATE>20240425</DATE>
+                        <PARTYLEDGERNAME>Mahindra and Mahindra</PARTYLEDGERNAME>
+                        <VOUCHERNUMBER>SAL-2024-006</VOUCHERNUMBER>
+                        <AMOUNT>345600.00</AMOUNT>
+                    </VOUCHER>
+                </TALLYMESSAGE>
+
+                <TALLYMESSAGE xmlns:UDF="TallyUDF">
+                    <VOUCHER VCHTYPE="Sales" ACTION="Create">
+                        <DATE>20240430</DATE>
+                        <PARTYLEDGERNAME>Bajaj Auto Limited</PARTYLEDGERNAME>
+                        <VOUCHERNUMBER>SAL-2024-007</VOUCHERNUMBER>
+                        <AMOUNT>92400.00</AMOUNT>
+                    </VOUCHER>
+                </TALLYMESSAGE>
+
+                <TALLYMESSAGE xmlns:UDF="TallyUDF">
+                    <VOUCHER VCHTYPE="Sales" ACTION="Create">
+                        <DATE>20240505</DATE>
+                        <PARTYLEDGERNAME>Sun Pharmaceutical Industries</PARTYLEDGERNAME>
+                        <VOUCHERNUMBER>SAL-2024-008</VOUCHERNUMBER>
+                        <AMOUNT>178300.50</AMOUNT>
+                    </VOUCHER>
+                </TALLYMESSAGE>
+
+                <TALLYMESSAGE xmlns:UDF="TallyUDF">
+                    <VOUCHER VCHTYPE="Sales" ACTION="Create">
+                        <DATE>20240510</DATE>
+                        <PARTYLEDGERNAME>HDFC Bank Limited</PARTYLEDGERNAME>
+                        <VOUCHERNUMBER>SAL-2024-009</VOUCHERNUMBER>
+                        <AMOUNT>55000.00</AMOUNT>
+                    </VOUCHER>
+                </TALLYMESSAGE>
+
+                <TALLYMESSAGE xmlns:UDF="TallyUDF">
+                    <VOUCHER VCHTYPE="Sales" ACTION="Create">
+                        <DATE>20240515</DATE>
+                        <PARTYLEDGERNAME>Asian Paints Ltd</PARTYLEDGERNAME>
+                        <VOUCHERNUMBER>SAL-2024-010</VOUCHERNUMBER>
+                        <AMOUNT>134750.00</AMOUNT>
+                    </VOUCHER>
+                </TALLYMESSAGE>
+
+            </REQUESTDATA>
+        </EXPORTDATA>
+    </BODY>
+</ENVELOPE>
